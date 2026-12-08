@@ -26,7 +26,7 @@ Das System läuft **komplett allein** – ohne PC, Server oder Internet. Später
 - **Übersicht am Display**: zwei Klimafühler mit Temperatur, Luftfeuchte und **VPD-Ampel**, Bodenfeuchte in %, Zustand von Sensor und Kamera, Warnung (rote Zeile + LED), wenn sich ein Gerät länger als 20 Minuten nicht meldet oder die SD-Karte der Kamera voll wird.
 - **Namen für die Fühler** – „oben“, „Topf links“ … damit man weiß, was sie messen.
 - **VPD-Profile**: Allgemein plus Zielbereiche für die Wachstumsphasen (Keimung → Späte Blüte).
-- **Kalibrieren**: Klimafühler gegen ein Referenzgerät (Versatz oder Ausgleichsgerade), **Assistent für den Bodensensor** (trocken an der Luft → nass im Wasser), Frage danach nach jedem Einschalten.
+- **Kalibrieren**: Klimafühler gegen ein Referenzgerät (Versatz oder Ausgleichsgerade), **Assistent für den Bodensensor** (trocken an der Luft → nass im Wasser), Frage danach beim Einschalten, bis er kalibriert ist.
 - **Abgezogener Bodensensor wird erkannt** („Bodensensor fehlt“ statt Zufallswerten).
 - **Verlauf** je Tag am Display und auf der Webseite, **CSV-Download**.
 - **Eigenes WLAN „FloraSpec-XXXX“** (WPA2, Zufallspasswort, QR-Code am Display). Die Geräte betreten nie dein Heimnetz; der Kopf holt sich dort höchstens einmal am Tag die Uhrzeit (abschaltbar).

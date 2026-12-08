@@ -26,7 +26,7 @@ It works **completely on its own** – no PC, no server, no internet. Later it c
 - **Overview on the display**: two climate sensors with temperature, humidity and **VPD traffic light**, soil moisture in %, status of sensor and camera, warning (red bar + LED) if a device is silent for more than 20 minutes or the camera's SD card is full.
 - **Names for the sensors** – "top", "pot left" … so you know what each one measures.
 - **VPD profiles**: general plus target ranges for the growth phases (seedling → late flower).
-- **Calibration**: climate sensors against a reference device (offset or fitted line), **soil sensor wizard** (dry in the air → wet in water), asked once after every start.
+- **Calibration**: climate sensors against a reference device (offset or fitted line), **soil sensor wizard** (dry in the air → wet in water), asked after start until it is calibrated.
 - **Unplugged soil sensor is detected** ("soil sensor missing" instead of random values).
 - **History** per day on the display and the web page, **CSV download**.
 - **Own WiFi "FloraSpec-XXXX"** (WPA2, random password, QR code on the display). Devices never join your home network. The head only joins it once a day for the time (optional).

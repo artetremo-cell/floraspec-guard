@@ -1,7 +1,7 @@
 # FloraSpec Guard – Technik
 
 Aufbau, Schnittstellen und Abläufe für alle, die mitbauen oder das System anbinden wollen.
-Versionen in diesem Stand: **Guard 0.1.0** = Kopf 0.12.0, Sensor 0.8.0, Kamera 0.8.0.
+Versionen in diesem Stand: **Guard 0.1.1** = Kopf 0.12.1, Sensor 0.8.0, Kamera 0.8.0.
 
 ## Inhalt
 - [Aufbau](#aufbau)
@@ -97,7 +97,7 @@ CSV-Spalten (Trenner `;`): `zeit;geraet;t1_c;rf1;vpd1_luft;vpd1_blatt;t2_c;rf2;v
 2. nass: bis zur Linie ins Wasser → `kalibrieren/nass`
 
 Das Ergebnis liest der Kopf aus der ersten Meldung nach dem Abholen des Befehls (`boden.trocken_mv` / `nass_mv`, `befehl_antwort`). Spanne ≤ 100 mV gilt als ungültig. Fertig/Abbrechen schickt den Sensor wieder schlafen. Prozent = 100 × (trocken − mV) / (trocken − nass).
-Nach jedem Einschalten fragt das Display „Bodensensor kalibrieren?“ (überspringt sich nach 10 s).
+Solange der Bodensensor nicht kalibriert ist, fragt das Display nach jedem Einschalten „Bodensensor kalibrieren?“ (überspringt sich nach 10 s).
 
 **VPD-Profile** (Ampel, Blatt-VPD in kPa): Allgemein 0,8–1,2 · Keimung 0,4–0,8 · Wachstum 0,8–1,2 · Frühe Blüte 1,0–1,3 · Blüte 1,2–1,5 · Späte Blüte 1,3–1,6. Gelb = bis 0,2 kPa daneben, sonst rot.
 

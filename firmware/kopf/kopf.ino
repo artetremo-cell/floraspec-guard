@@ -37,8 +37,8 @@
 #define WLAN_NAME ""
 #define WLAN_PASSWORT ""
 
-#define VERSION "0.12.0"
-#define GUARD_VERSION "0.1.0"   // Version des Gesamtsystems FloraSpec Guard (Repo-Release)
+#define VERSION "0.12.1"
+#define GUARD_VERSION "0.1.1"   // Version des Gesamtsystems FloraSpec Guard (Repo-Release)
 const char* HOSTNAME = "floraspec-kopf";
 const uint32_t WARN_NACH_MS = 20 * 60000UL;
 struct Roh { int a, b; };
@@ -46,6 +46,7 @@ struct Roh { int a, b; };
 enum TastZweck { T_WLAN, T_NAME, T_NETZPASS };
 enum BodenSchritt { BK_START, BK_WECKEN, BK_TROCKEN, BK_TROCKEN_MISST, BK_NASS, BK_NASS_MISST, BK_FERTIG };
 bool neuZeichnen = true;
+bool bodenOk = false;   // Bodensensor laut letzter Meldung kalibriert (Preferences "boden_ok") -> keine Startfrage
 bool vorschauNeu = false;
 Preferences prefs;
 String wlanSsid, wlanPass;                 // Heimnetz (Preferences, sonst wlan_daten.h)
@@ -954,6 +955,10 @@ void webEinrichten() {
                   server.client().remoteIP().toString().c_str(), (int)(d["gespeichert"] | 0));
     g->daten = d; g->empfangenMs = millis() | 1; g->empfangenZeit = time(nullptr);
     korrigieren(g->daten);   // Fühler-Kalibrierung (Rohwerte bleiben erhalten)
+    if (typ == "sensor" && d["boden"].is<JsonObject>()) {   // Startfrage nur, solange der Bodensensor nicht kalibriert ist
+      bool k = d["boden"]["kalibriert"] | false;
+      if (k != bodenOk) { bodenOk = k; prefs.putBool("boden_ok", k); }
+    }
     g->live = true; g->imNetz = viaNetz; g->quelle = server.client().remoteIP();
     uint32_t wach = d["wach_noch_s"] | 0; g->wachBisMs = wach ? (millis() + wach * 1000UL) | 1 : 0;
     csvSchreiben(*g);
@@ -2226,8 +2231,10 @@ void setup() {
   MDNS.begin(HOSTNAME); MDNS.addService("http", "tcp", 80); MDNS.addServiceTxt("http", "tcp", "geraet", "floraspec-kopf");
   webEinrichten();
   delay(800);
-  // Startfrage: Bodensensor kalibrieren? (überspringt sich nach 10 s von selbst)
-  seite = STARTFRAGE; startFrageBis = millis() + 10000; startFrageSeite();
+  // Startfrage nur, wenn der Bodensensor noch nicht kalibriert ist (überspringt sich nach 10 s). Neu kalibrieren: Menü > Boden.
+  bodenOk = prefs.getBool("boden_ok", false);
+  if (bodenOk) uebersicht(true);
+  else { seite = STARTFRAGE; startFrageBis = millis() + 10000; startFrageSeite(); }
 }
 
 uint32_t letzteSekunde = 0, letzteBeruehrung = 0, letzteMinute = 0;

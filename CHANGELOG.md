@@ -1,5 +1,12 @@
 # Änderungen
 
+## 0.1.1 – 2026-12-08
+
+Firmware-Stände: **Kopf 0.12.1** · Sensor 0.8.0 · Kamera 0.8.0
+
+- Startfrage „Bodensensor kalibrieren?“ kommt nur noch, solange der Bodensensor nicht kalibriert ist
+  (der Kopf merkt sich das aus den Meldungen des Sensors). Neu kalibrieren geht jederzeit über Menü → Boden.
+
 ## 0.1.0 – 2026-12-08 (erste Veröffentlichung)
 
 Firmware-Stände: **Kopf 0.12.0 · Sensor 0.8.0 · Kamera 0.8.0**
