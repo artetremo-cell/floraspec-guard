@@ -1,0 +1,10 @@
+# Bauordner und Binärdateien (Releases enthalten die fertigen .bin)
+build/
+*.bin
+# private Arbeitsnotizen, Sicherungen, Werksfirmware
+PLAN.md
+backup/
+sicherung/
+# Zugangsdaten
+wlan_daten.h
+__pycache__/

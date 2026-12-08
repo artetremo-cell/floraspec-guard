@@ -1,0 +1,3 @@
+// Vorlage: nach wlan_daten.h kopieren und eintragen (wlan_daten.h wird nicht mit eingecheckt)
+#define WLAN_NAME "mein-wlan"
+#define WLAN_PASSWORT "mein-passwort"
